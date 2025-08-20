@@ -1,0 +1,12 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<h1>Signed in</h1>
+<p th:text="'Name: ' + ${name}"></p>
+<p th:text="'Email: ' + ${email}"></p>
+<h3>Claims</h3>
+<pre th:text="${#temporals.format(#dates.createNow(),'') }"></pre>
+<pre th:text="${claims}"></pre>
+<p><a href="/logout">Logout</a></p>
+</body>
+</html>

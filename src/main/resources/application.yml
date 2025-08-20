@@ -1,0 +1,36 @@
+
+server:
+  port: 8081
+
+spring:
+  application:
+    name: TestOAuth2
+
+  thymeleaf:
+    cache: false
+
+  security:
+    oauth2:
+      # OAuth2 Login (web app)
+      client:
+        registration:
+          keycloak:
+            client-id: mvc-app
+            # public client => no secret
+            scope: openid,profile,email
+            provider: keycloak
+        provider:
+          keycloak:
+            issuer-uri: http://localhost:8080/realms/myrealm
+
+
+      # Resource Server (protect REST with JWT)
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8080/realms/myrealm
+
+springdoc:
+  swagger-ui:
+    oauth:
+      client-id: swagger-ui
+      use-pkce-with-authorization-code-grant: true
